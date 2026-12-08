@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import { StudentContext } from "../context/StudentContext";
 import "./StudentCard.css";
 
-function StudentCard({ etudiant, onModifier, onSupprimer }) {
+function StudentCard({ etudiant, onModifier }) {
+  // La suppression est récupérée directement depuis le contexte (pas de prop drilling)
+  const { supprimerEtudiant } = useContext(StudentContext);
+
   // Props par défaut : si la ville n'est pas fournie
   const ville = etudiant.ville || "Non renseignée";
 
@@ -41,6 +46,10 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
         {coordonneesVisibles ? "Masquer les coordonnées" : "Afficher les coordonnées"}
       </button>
 
+      <Link className="btn btn-details" to={`/etudiants/${etudiant.id}`}>
+        Voir les détails
+      </Link>
+
       <div className="actions">
         <a className="btn btn-contact" href={`mailto:${etudiant.email}`}>
           Contacter
@@ -48,7 +57,7 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
         <button className="btn btn-edit" onClick={() => onModifier(etudiant)}>
           Modifier
         </button>
-        <button className="btn btn-delete" onClick={() => onSupprimer(etudiant.id)}>
+        <button className="btn btn-delete" onClick={() => supprimerEtudiant(etudiant.id)}>
           Supprimer
         </button>
       </div>

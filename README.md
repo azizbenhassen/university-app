@@ -29,6 +29,14 @@ Projet React + Vite réalisé dans le cadre des TP de Framework Web côté clien
 - Mode modification : formulaire pré-rempli (`?.` et `|| ""`), `key` pour réinitialiser le formulaire
 - Validation : champs obligatoires, format de l'email, téléphone, messages d'erreur affichés sous chaque champ
 
+## TP5 – Navigation avec React Router et partage des données
+- Organisation du projet en dossiers `components`, `data`, `pages` et `context`
+- Données initiales déplacées dans `src/data/student.js`
+- Pages : `Home`, `Etudiants`, `DetailEtudiant`, `Contact`, `NotFound`
+- Navigation avec React Router (`BrowserRouter`, `Routes`, `Route`) et liens `NavLink` dans la Navbar
+- Page de détails d'un étudiant selon son identifiant (`/etudiants/:id`, `useParams()`)
+- Partage de la liste des étudiants avec Context API (`StudentContext`, `StudentProvider`, `useContext()`)
+
 ## Lancer le projet
 
 ```bash

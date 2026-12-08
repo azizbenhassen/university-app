@@ -78,6 +78,17 @@
   background: #c7d2fe;
 }
 
+.btn-details {
+  width: 100%;
+  margin-bottom: 0.8rem;
+  background: #312e81;
+  color: #ffffff;
+}
+
+.btn-details:hover {
+  background: #1e1b4b;
+}
+
 .actions {
   display: flex;
   justify-content: center;

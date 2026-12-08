@@ -18,3 +18,8 @@
 .navbar a:hover {
   border-bottom-color: #ffffff;
 }
+
+.navbar a.active {
+  border-bottom-color: #ffffff;
+  font-weight: 700;
+}
