@@ -4,14 +4,65 @@
   flex-direction: column;
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+.search {
+  width: 100%;
+  max-width: 380px;
+  padding: 0.65rem 1rem;
+  border: 2px solid #c7d2fe;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search:focus {
+  border-color: #4f46e5;
+}
+
+.btn-add {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-add:hover {
+  background: #15803d;
+}
+
+.compteur {
+  text-align: center;
+  margin: 0.5rem 0 0;
+  color: #4b5563;
+}
+
+.vide {
+  color: #6b7280;
+  font-style: italic;
+}
+
 .container {
   flex: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: flex-start;
   gap: 1.5rem;
 }

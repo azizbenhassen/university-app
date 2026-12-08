@@ -14,6 +14,14 @@ Projet React + Vite réalisé dans le cadre des TP de Framework Web côté clien
 - Valeur par défaut pour la ville (« Non renseignée »)
 - Un fichier CSS par composant
 
+## TP3 – État, événements et affichage conditionnel
+- Liste des étudiants gérée avec `useState`
+- Bouton « Ajouter un étudiant » (spread syntax `[...etudiants, nouvelEtudiant]`)
+- Bouton « Afficher / Masquer les coordonnées » propre à chaque fiche (état booléen, `&&`, ternaire)
+- Bouton « Supprimer » (`filter()` + prop `onSupprimer`)
+- Bouton « Modifier » le prénom (`prompt()` + `map()` + prop `onModifier`)
+- Champ de recherche pour filtrer les étudiants selon leur filière
+
 ## Lancer le projet
 
 ```bash
