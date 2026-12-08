@@ -22,6 +22,13 @@ Projet React + Vite réalisé dans le cadre des TP de Framework Web côté clien
 - Bouton « Modifier » le prénom (`prompt()` + `map()` + prop `onModifier`)
 - Champ de recherche pour filtrer les étudiants selon leur filière
 
+## TP4 – Formulaires et validation des données
+- Composant `StudentForm` pour **ajouter** et **modifier** un étudiant (même formulaire)
+- Composants contrôlés avec `useState`, `value` et `onChange` (input, select, file)
+- Sélection d'une photo avec `URL.createObjectURL()` et aperçu
+- Mode modification : formulaire pré-rempli (`?.` et `|| ""`), `key` pour réinitialiser le formulaire
+- Validation : champs obligatoires, format de l'email, téléphone, messages d'erreur affichés sous chaque champ
+
 ## Lancer le projet
 
 ```bash

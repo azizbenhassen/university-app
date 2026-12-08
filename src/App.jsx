@@ -3,6 +3,7 @@ import "./App.css";
 import Header from "./components/Header.jsx";
 import Navbar from "./components/Navbar.jsx";
 import StudentCard from "./components/StudentCard.jsx";
+import StudentForm from "./components/StudentForm.jsx";
 import Footer from "./components/Footer.jsx";
 import student1 from "./assets/student.svg";
 import student2 from "./assets/student2.svg";
@@ -51,42 +52,49 @@ function App() {
   const [etudiants, setEtudiants] = useState(etudiantsInitiaux);
   const [recherche, setRecherche] = useState("");
 
-  // 1. Ajouter un étudiant
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
+
+  // Ajouter un étudiant (données reçues depuis StudentForm)
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
       id: Date.now(),
-      prenom: "Yassine",
-      nom: "Ben Salem",
-      email: `yassine.bensalem${etudiants.length + 1}@gmail.com`,
-      telephone: "+216 44 444 444",
-      filiere: "Génie Logiciel et Systèmes d'Information",
-      anneeEtude: "2ème année",
-      groupe: "GLSI 2",
-      ville: "Monastir",
-      image: student1,
+      image: nouvelEtudiant.image || student1,
     };
 
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants([...etudiants, etudiantAvecId]);
   }
 
   // 3. Supprimer un étudiant
   function supprimerEtudiant(id) {
     setEtudiants(etudiants.filter((etudiant) => etudiant.id !== id));
+
+    // Si l'étudiant supprimé était en cours de modification, on quitte ce mode
+    if (etudiantAModifier && etudiantAModifier.id === id) {
+      setEtudiantAModifier(null);
+    }
   }
 
-  // 4. Modifier le prénom d'un étudiant
-  function modifierEtudiant(id) {
-    const nouveauPrenom = prompt("Nouveau prénom :");
+  // Sélectionner l'étudiant à modifier : le formulaire passe en mode modification
+  function modifierEtudiant(etudiant) {
+    setEtudiantAModifier(etudiant);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    if (nouveauPrenom !== null && nouveauPrenom.trim() !== "") {
-      setEtudiants((anciens) =>
-        anciens.map((etudiant) =>
-          etudiant.id === id
-            ? { ...etudiant, prenom: nouveauPrenom.trim() }
-            : etudiant
-        )
-      );
-    }
+  // Enregistrer les modifications envoyées par StudentForm
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciens) =>
+      anciens.map((etudiant) =>
+        etudiant.id === etudiantModifie.id
+          ? { ...etudiantModifie, image: etudiantModifie.image || etudiant.image }
+          : etudiant
+      )
+    );
+    setEtudiantAModifier(null);
+  }
+
+  function annulerModification() {
+    setEtudiantAModifier(null);
   }
 
   // 5. Filtrer les étudiants selon leur filière
@@ -99,6 +107,14 @@ function App() {
       <Header />
       <Navbar />
 
+      <StudentForm
+        key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
+        onAjouterEtudiant={ajouterEtudiant}
+        onModifierEtudiant={enregistrerModification}
+        onAnnuler={annulerModification}
+        etudiantAModifier={etudiantAModifier}
+      />
+
       <section className="toolbar">
         <input
           type="text"
@@ -107,9 +123,6 @@ function App() {
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
         />
-        <button className="btn-add" onClick={ajouterEtudiant}>
-          Ajouter un étudiant
-        </button>
       </section>
 
       <p className="compteur">
@@ -124,18 +137,9 @@ function App() {
         {etudiantsFiltres.map((etudiant) => (
           <StudentCard
             key={etudiant.id}
-            id={etudiant.id}
-            prenom={etudiant.prenom}
-            nom={etudiant.nom}
-            email={etudiant.email}
-            telephone={etudiant.telephone}
-            filiere={etudiant.filiere}
-            anneeEtude={etudiant.anneeEtude}
-            groupe={etudiant.groupe}
-            ville={etudiant.ville}
-            image={etudiant.image}
-            onSupprimer={supprimerEtudiant}
+            etudiant={etudiant}
             onModifier={modifierEtudiant}
+            onSupprimer={supprimerEtudiant}
           />
         ))}
       </main>
