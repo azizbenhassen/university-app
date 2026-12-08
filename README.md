@@ -37,7 +37,27 @@ Projet React + Vite réalisé dans le cadre des TP de Framework Web côté clien
 - Page de détails d'un étudiant selon son identifiant (`/etudiants/:id`, `useParams()`)
 - Partage de la liste des étudiants avec Context API (`StudentContext`, `StudentProvider`, `useContext()`)
 
+## TP6 – API REST et communication avec un Backend
+- Backend simulé avec JSON Server : [university-app-backend](https://github.com/sirineelayeb/university-app-backend)
+- Service `src/services/studentService.js` regroupant les opérations CRUD avec `fetch()` :
+  `getStudents()` (GET), `addStudent()` (POST), `updateStudent()` (PUT), `deleteStudent()` (DELETE)
+- `StudentProvider` charge les étudiants au démarrage avec `useEffect` et appelle le service pour chaque opération
+- Gestion du chargement (`loading`) et des erreurs (`error`) avec bouton « Réessayer »
+- Persistance des données : les modifications sont enregistrées dans `db.json` et conservées après actualisation
+- Les photos choisies dans le formulaire sont enregistrées en data URL (max 1 Mo)
+
 ## Lancer le projet
+
+1. Démarrer le backend (dans un autre terminal) :
+
+```bash
+git clone https://github.com/sirineelayeb/university-app-backend
+cd university-app-backend
+npm install
+npm start
+```
+
+2. Démarrer le frontend :
 
 ```bash
 npm install

@@ -54,3 +54,55 @@
   align-items: flex-start;
   gap: 1.5rem;
 }
+
+.message-etat {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #4b5563;
+}
+
+.message-erreur {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #b91c1c;
+}
+
+.message-erreur p {
+  margin: 0.3rem 0;
+}
+
+.message-erreur .aide {
+  font-size: 0.9rem;
+  color: #7f1d1d;
+}
+
+.btn-reessayer {
+  margin-top: 1rem;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-reessayer:hover {
+  background: #b91c1c;
+}
+
+.bandeau-erreur {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  text-align: center;
+}

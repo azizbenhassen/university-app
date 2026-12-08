@@ -1,45 +1,12 @@
-import SlimImage from "../assets/student.svg";
-import SarraImage from "../assets/student2.svg";
-import MariemImage from "../assets/student3.svg";
+// Depuis le TP6, les étudiants ne sont plus stockés ici :
+// ils sont récupérés depuis l'API REST (JSON Server, voir src/services/studentService.js).
+import DefaultImage from "../assets/student.svg";
 
-export const initialEtudiants = [
-  {
-    id: 1,
-    prenom: "Slim",
-    nom: "Boubaker",
-    email: "slimboubaker@gmail.com",
-    telephone: "+216 99 999 999",
-    filiere: "Génie Logiciel et Systèmes d'Information",
-    anneeEtude: "2ème année",
-    groupe: "GLSI 2",
-    ville: "Mahdia",
-    image: SlimImage,
-  },
-  {
-    id: 2,
-    prenom: "Sarra",
-    nom: "Trabelsi",
-    email: "sarra.trabelsi@gmail.com",
-    telephone: "+216 22 345 678",
-    filiere: "Réseaux et Télécommunications",
-    anneeEtude: "2ème année",
-    groupe: "RT 1",
-    ville: "Sousse",
-    image: SarraImage,
-  },
-  {
-    id: 3,
-    prenom: "Mariem",
-    nom: "Khalfallah",
-    email: "mariem.khalfallah@gmail.com",
-    telephone: "+216 55 123 456",
-    filiere: "Informatique de Gestion",
-    anneeEtude: "2ème année",
-    groupe: "IG 2",
-    // pas de ville : la valeur par défaut "Non renseignée" sera affichée
-    image: MariemImage,
-  },
+// Image affichée lorsqu'un étudiant n'a pas de photo
+export const imageParDefaut = DefaultImage;
+
+// Filières proposées dans le formulaire (mêmes valeurs que dans le backend)
+export const filieres = [
+  { value: "GLSI", label: "GLSI - Génie Logiciel et Systèmes d'Information" },
+  { value: "RT", label: "RT - Réseaux et Télécommunications" },
 ];
-
-// Image utilisée si aucun fichier n'est choisi dans le formulaire
-export const imageParDefaut = SlimImage;

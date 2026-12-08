@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { StudentContext } from "../context/StudentContext";
+import { imageParDefaut } from "../data/student";
 import "./StudentCard.css";
 
 function StudentCard({ etudiant, onModifier }) {
@@ -13,6 +14,12 @@ function StudentCard({ etudiant, onModifier }) {
   // 2. Afficher / masquer les coordonnées (état propre à chaque fiche)
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
 
+  function handleSupprimer() {
+    if (window.confirm(`Supprimer ${etudiant.prenom} ${etudiant.nom} ?`)) {
+      supprimerEtudiant(etudiant.id);
+    }
+  }
+
   function basculerInformations() {
     setCoordonneesVisibles(!coordonneesVisibles);
   }
@@ -21,7 +28,7 @@ function StudentCard({ etudiant, onModifier }) {
     <div className="card">
       <img
         className="photo"
-        src={etudiant.image}
+        src={etudiant.image || imageParDefaut}
         alt={`Photo de ${etudiant.prenom} ${etudiant.nom}`}
       />
 
@@ -57,7 +64,7 @@ function StudentCard({ etudiant, onModifier }) {
         <button className="btn btn-edit" onClick={() => onModifier(etudiant)}>
           Modifier
         </button>
-        <button className="btn btn-delete" onClick={() => supprimerEtudiant(etudiant.id)}>
+        <button className="btn btn-delete" onClick={handleSupprimer}>
           Supprimer
         </button>
       </div>

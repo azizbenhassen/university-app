@@ -5,22 +5,56 @@ import StudentForm from "../components/StudentForm.jsx";
 import "./Pages.css";
 
 function Etudiants() {
-  // Les données viennent directement du contexte (plus de props depuis App)
-  const { etudiants, ajouterEtudiant, modifierEtudiant } =
-    useContext(StudentContext);
+  // Les données et les opérations CRUD viennent du contexte
+  const {
+    etudiants,
+    loading,
+    error,
+    chargerEtudiants,
+    ajouterEtudiant,
+    modifierEtudiant,
+  } = useContext(StudentContext);
 
   const [recherche, setRecherche] = useState("");
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
-  // Sélectionner l'étudiant à modifier : le formulaire passe en mode modification
+  // Ajouter : le formulaire transmet les données, le Provider appelle l'API
+  async function handleAjouter(nouvelEtudiant) {
+    return await ajouterEtudiant(nouvelEtudiant);
+  }
+
+  // Modifier : le Provider appelle l'API puis on ferme le mode modification
+  async function handleModifier(etudiantModifie) {
+    const ok = await modifierEtudiant(etudiantModifie);
+    if (ok) {
+      setEtudiantAModifier(null);
+    }
+    return ok;
+  }
+
   function selectionnerEtudiant(etudiant) {
     setEtudiantAModifier(etudiant);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function enregistrerModification(etudiantModifie) {
-    modifierEtudiant(etudiantModifie);
-    setEtudiantAModifier(null);
+  // Gérer le chargement
+  if (loading) {
+    return <p className="message-etat">Chargement des étudiants...</p>;
+  }
+
+  // Gérer les erreurs (impossible de récupérer la liste)
+  if (error && etudiants.length === 0) {
+    return (
+      <div className="message-etat message-erreur">
+        <p>Erreur : {error}</p>
+        <p className="aide">
+          Vérifiez que le backend JSON Server est démarré sur http://localhost:3000
+        </p>
+        <button className="btn-reessayer" onClick={chargerEtudiants}>
+          Réessayer
+        </button>
+      </div>
+    );
   }
 
   // Si l'étudiant en cours de modification a été supprimé, on quitte ce mode
@@ -37,10 +71,13 @@ function Etudiants() {
 
   return (
     <>
+      {/* Erreur lors d'un ajout / modification / suppression */}
+      {error && <p className="bandeau-erreur">{error}</p>}
+
       <StudentForm
         key={etudiantSelectionne ? etudiantSelectionne.id : "nouveau"}
-        onAjouterEtudiant={ajouterEtudiant}
-        onModifierEtudiant={enregistrerModification}
+        onAjouterEtudiant={handleAjouter}
+        onModifierEtudiant={handleModifier}
         onAnnuler={() => setEtudiantAModifier(null)}
         etudiantAModifier={etudiantSelectionne}
       />
@@ -49,7 +86,7 @@ function Etudiants() {
         <input
           type="text"
           className="search"
-          placeholder="Filtrer par filière (ex : Génie Logiciel)..."
+          placeholder="Filtrer par filière (ex : GLSI, RT)..."
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
         />

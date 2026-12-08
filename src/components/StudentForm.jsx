@@ -1,12 +1,7 @@
 import { useState } from "react";
+import { filieres } from "../data/student";
 import "./StudentForm.css";
 
-const FILIERES = [
-  "Génie Logiciel et Systèmes d'Information",
-  "Réseaux et Télécommunications",
-  "Informatique de Gestion",
-  "Business Intelligence",
-];
 
 function StudentForm({
   onAjouterEtudiant,
@@ -27,12 +22,30 @@ function StudentForm({
   const [image, setImage] = useState(etudiantAModifier?.image || "");
 
   const [erreurs, setErreurs] = useState({});
+  const [envoiEnCours, setEnvoiEnCours] = useState(false);
 
+  // TP6 : l'image est convertie en texte (data URL) pour pouvoir être
+  // enregistrée dans db.json. Une URL créée avec URL.createObjectURL()
+  // ne fonctionne plus après l'actualisation de la page.
   function handleImageChange(e) {
     const fichier = e.target.files[0];
-    if (fichier) {
-      setImage(URL.createObjectURL(fichier));
+    if (!fichier) return;
+
+    if (fichier.size > 1024 * 1024) {
+      setErreurs((anciennes) => ({
+        ...anciennes,
+        image: "L'image ne doit pas dépasser 1 Mo",
+      }));
+      e.target.value = "";
+      return;
     }
+
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+      setImage(lecteur.result);
+      setErreurs((anciennes) => ({ ...anciennes, image: undefined }));
+    };
+    lecteur.readAsDataURL(fichier);
   }
 
   function validerFormulaire() {
@@ -67,8 +80,9 @@ function StudentForm({
     return Object.keys(nouvellesErreurs).length === 0;
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    const formulaire = e.target;
 
     if (!validerFormulaire()) {
       return;
@@ -86,10 +100,15 @@ function StudentForm({
       image,
     };
 
+    setEnvoiEnCours(true);
+
     if (etudiantAModifier) {
-      onModifierEtudiant({ ...etudiant, id: etudiantAModifier.id });
+      await onModifierEtudiant({ ...etudiant, id: etudiantAModifier.id });
+      setEnvoiEnCours(false);
     } else {
-      onAjouterEtudiant(etudiant);
+      const ok = await onAjouterEtudiant(etudiant);
+      setEnvoiEnCours(false);
+      if (!ok) return;
 
       // Vider le formulaire après l'ajout
       setNom("");
@@ -101,7 +120,7 @@ function StudentForm({
       setGroupe("");
       setVille("");
       setImage("");
-      e.target.reset();
+      formulaire.reset();
     }
   }
 
@@ -163,7 +182,7 @@ function StudentForm({
             type="tel"
             id="telephone"
             name="telephone"
-            placeholder="Ex : +216 99 999 999"
+            placeholder="Ex : 99999999"
             value={telephone}
             onChange={(e) => setTelephone(e.target.value)}
             className={erreurs.telephone ? "input-erreur" : ""}
@@ -183,9 +202,9 @@ function StudentForm({
             required
           >
             <option value="">-- Choisir une filière --</option>
-            {FILIERES.map((f) => (
-              <option key={f} value={f}>
-                {f}
+            {filieres.map((f) => (
+              <option key={f.value} value={f.value}>
+                {f.label}
               </option>
             ))}
           </select>
@@ -210,7 +229,7 @@ function StudentForm({
             type="text"
             id="groupe"
             name="groupe"
-            placeholder="Ex : GLSI 2"
+            placeholder="Ex : G1"
             value={groupe}
             onChange={(e) => setGroupe(e.target.value)}
           />
@@ -240,12 +259,17 @@ function StudentForm({
             />
             {image && <img className="apercu" src={image} alt="Aperçu" />}
           </div>
+          {erreurs.image && <p className="erreur">{erreurs.image}</p>}
         </div>
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn-submit">
-          {etudiantAModifier ? "Enregistrer les modifications" : "Ajouter"}
+        <button type="submit" className="btn-submit" disabled={envoiEnCours}>
+          {envoiEnCours
+            ? "Enregistrement..."
+            : etudiantAModifier
+              ? "Enregistrer les modifications"
+              : "Ajouter"}
         </button>
         {etudiantAModifier && (
           <button type="button" className="btn-cancel" onClick={onAnnuler}>

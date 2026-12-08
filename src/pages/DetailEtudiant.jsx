@@ -1,14 +1,20 @@
 import { useContext } from "react";
 import { Link, useParams } from "react-router-dom";
 import { StudentContext } from "../context/StudentContext";
+import { imageParDefaut } from "../data/student";
 import "./Pages.css";
 
 function DetailEtudiant() {
   // id correspond à la valeur présente dans l'URL : /etudiants/:id
   const { id } = useParams();
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading } = useContext(StudentContext);
 
-  const etudiant = etudiants.find((e) => e.id === Number(id));
+  if (loading) {
+    return <p className="message-etat">Chargement de l'étudiant...</p>;
+  }
+
+  // JSON Server utilise des identifiants de type texte ("1", "2"...)
+  const etudiant = etudiants.find((e) => String(e.id) === id);
 
   if (!etudiant) {
     return (
@@ -32,7 +38,7 @@ function DetailEtudiant() {
 
       <img
         className="detail-photo"
-        src={etudiant.image}
+        src={etudiant.image || imageParDefaut}
         alt={`Photo de ${etudiant.prenom} ${etudiant.nom}`}
       />
 

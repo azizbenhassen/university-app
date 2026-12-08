@@ -4,7 +4,7 @@ import { StudentContext } from "../context/StudentContext";
 import "./Pages.css";
 
 function Home() {
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading } = useContext(StudentContext);
 
   return (
     <section className="page page-home">
@@ -16,7 +16,7 @@ function Home() {
       </p>
 
       <div className="stat">
-        <span className="stat-nombre">{etudiants.length}</span>
+        <span className="stat-nombre">{loading ? "..." : etudiants.length}</span>
         <span>étudiant(s) inscrit(s)</span>
       </div>
 
